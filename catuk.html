@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CATUK</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    background: #08000f;
+    color: white;
+}
+
+/* =========================
+   HALAMAN 1
+========================= */
+
+.page {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 1s ease;
+}
+
+#page1 {
+    z-index: 2;
+    background:
+        radial-gradient(circle at 20% 20%, #ff4d8d33, transparent 30%),
+        radial-gradient(circle at 80% 80%, #8c52ff33, transparent 30%),
+        linear-gradient(135deg, #09000f, #180020, #05000a);
+}
+
+#page1.hide {
+    transform: translateY(-100%);
+    opacity: 0;
+}
+
+/* Bintang */
+
+.stars {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: .2;
+        transform: scale(.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+/* Kartu */
+
+.card {
+    position: relative;
+    z-index: 5;
+    width: min(90%, 500px);
+    padding: 45px 30px;
+    text-align: center;
+    border-radius: 30px;
+
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.15);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 0 40px rgba(255, 0, 130, .15),
+        inset 0 0 30px rgba(255,255,255,.03);
+
+    animation: cardFloat 4s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.heart {
+    font-size: 70px;
+    animation: heartbeat 1.5s infinite;
+    filter: drop-shadow(0 0 20px #ff4d8d);
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.15);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.1);
+    }
+}
+
+.title {
+    margin-top: 15px;
+    font-size: clamp(30px, 8vw, 55px);
+    font-weight: 900;
+    letter-spacing: 5px;
+
+    background: linear-gradient(
+        90deg,
+        #fff,
+        #ff80ab,
+        #c084fc,
+        #fff
+    );
+
+    background-size: 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: gradientText 4s infinite linear;
+}
+
+@keyframes gradientText {
+    0% {
+        background-position: 0%;
+    }
+
+    100% {
+        background-position: 300%;
+    }
+}
+
+.subtitle {
+    margin-top: 15px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #e8ddea;
+}
+
+.highlight {
+    color: #ff80ab;
+    font-weight: bold;
+}
+
+button {
+    margin-top: 30px;
+    padding: 14px 32px;
+
+    border: none;
+    border-radius: 50px;
+
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    background: linear-gradient(
+        135deg,
+        #ff4d8d,
+        #9b5cff
+    );
+
+    box-shadow:
+        0 0 20px rgba(255,77,141,.4);
+
+    transition: .3s ease;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow:
+        0 0 35px rgba(255,77,141,.7);
+}
+
+button:active {
+    transform: scale(.95);
+}
+
+/* Love kecil melayang */
+
+.love {
+    position: absolute;
+    bottom: -50px;
+    font-size: 20px;
+    opacity: 0;
+    animation: floatLove linear infinite;
+    pointer-events: none;
+}
+
+@keyframes floatLove {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .8;
+    }
+
+    80% {
+        opacity: .7;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   HALAMAN 2
+========================= */
+
+#page2 {
+    z-index: 1;
+
+    background:
+        radial-gradient(circle at center, #35105c, transparent 45%),
+        linear-gradient(135deg, #050008, #12001d, #050008);
+
+    opacity: 0;
+}
+
+#page2.show {
+    z-index: 10;
+    opacity: 1;
+}
+
+/* CATUK */
+
+.catuk {
+    position: relative;
+
+    font-size: clamp(70px, 20vw, 220px);
+    font-weight: 1000;
+    letter-spacing: 15px;
+
+    color: white;
+
+    text-shadow:
+        0 0 10px #fff,
+        0 0 30px #ff4d8d,
+        0 0 60px #9b5cff,
+        0 0 100px #9b5cff;
+
+    animation:
+        catukAppear 1.5s ease forwards,
+        catukGlow 2s infinite alternate;
+
+    transform: scale(0);
+}
+
+@keyframes catukAppear {
+    0% {
+        transform: scale(0) rotate(-10deg);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.15) rotate(2deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+@keyframes catukGlow {
+    from {
+        filter: brightness(1);
+        text-shadow:
+            0 0 10px #fff,
+            0 0 30px #ff4d8d,
+            0 0 60px #9b5cff;
+    }
+
+    to {
+        filter: brightness(1.4);
+        text-shadow:
+            0 0 20px #fff,
+            0 0 50px #ff4d8d,
+            0 0 100px #9b5cff;
+    }
+}
+
+/* Lingkaran cahaya */
+
+.circle {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 50%;
+
+    animation: rotateCircle 10s linear infinite;
+}
+
+.circle::before,
+.circle::after {
+    content: "";
+    position: absolute;
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+    background: white;
+
+    box-shadow:
+        0 0 20px #ff4d8d,
+        0 0 40px #ff4d8d;
+}
+
+.circle::before {
+    top: -5px;
+    left: 50%;
+}
+
+.circle::after {
+    bottom: -5px;
+    right: 20%;
+}
+
+@keyframes rotateCircle {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsif HP */
+
+@media (max-width: 600px) {
+
+    .card {
+        padding: 35px 20px;
+    }
+
+    .heart {
+        font-size: 60px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .circle {
+        width: 300px;
+        height: 300px;
+    }
+
+    .catuk {
+        letter-spacing: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     HALAMAN 1
+========================= -->
+
+<section class="page" id="page1">
+
+    <div class="stars" id="stars"></div>
+
+    <div class="card">
+
+        <div class="heart">💗</div>
+
+        <h1 class="title">
+            juspren
+        </h1>
+
+        <p class="subtitle">
+            Kadang ada seseorang yang datang
+            tanpa banyak suara...
+            <br><br>
+
+            Tapi entah kenapa,
+            <span class="highlight">
+                kehadirannya selalu terasa spesial.
+            </span>
+        </p>
+
+        <button onclick="openPage()">
+            Lanjut → ✨
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     HALAMAN 2
+========================= -->
+
+<section class="page" id="page2">
+
+    <div class="circle"></div>
+
+    <div class="catuk">
+        CATUK
+    </div>
+
+</section>
+
+
+<script>
+
+/* =========================
+   BINTANG RANDOM
+========================= */
+
+const starsContainer = document.getElementById("stars");
+
+for (let i = 0; i < 100; i++) {
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    star.style.left =
+        Math.random() * 100 + "%";
+
+    star.style.top =
+        Math.random() * 100 + "%";
+
+    star.style.animationDelay =
+        Math.random() * 3 + "s";
+
+    star.style.animationDuration =
+        (1 + Math.random() * 3) + "s";
+
+    starsContainer.appendChild(star);
+}
+
+
+/* =========================
+   LOVE MELAYANG
+========================= */
+
+const emojis = [
+    "💗",
+    "💖",
+    "💕",
+    "✨",
+    "💞",
+    "🌸"
+];
+
+function createLove() {
+
+    const love = document.createElement("div");
+
+    love.className = "love";
+
+    love.innerHTML =
+        emojis[Math.floor(
+            Math.random() * emojis.length
+        )];
+
+    love.style.left =
+        Math.random() * 100 + "%";
+
+    love.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    love.style.animationDuration =
+        (5 + Math.random() * 7) + "s";
+
+    document.getElementById("page1")
+        .appendChild(love);
+
+    setTimeout(() => {
+        love.remove();
+    }, 12000);
+}
+
+setInterval(createLove, 500);
+
+
+/* =========================
+   PINDAH HALAMAN
+========================= */
+
+function openPage() {
+
+    const page1 =
+        document.getElementById("page1");
+
+    const page2 =
+        document.getElementById("page2");
+
+    page1.classList.add("hide");
+
+    setTimeout(() => {
+
+        page2.classList.add("show");
+
+    }, 500);
+}
+
+</script>
+
+</body>
+</html>
